@@ -1,0 +1,8 @@
+{
+  "name": "Luthier Pro",
+  "description": "Estudio profesional de tablaturas tipo Guitar Pro con síntesis física de alta fidelidad, pistas generadas por IA, exportación MIDI/WAV/MusicXML, sincronización en la nube y modo offline.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

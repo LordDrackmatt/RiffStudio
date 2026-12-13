@@ -1,0 +1,21 @@
+node_modules/
+build/
+dist/
+dev-dist/
+coverage/
+.vite/
+*.tsbuildinfo
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Native Android / iOS build outputs (generated automatically by CI or locally)
+android/
+ios/
+*.apk
+*.aab
+*.keystore
+*.jks
+.gradle/
+local.properties

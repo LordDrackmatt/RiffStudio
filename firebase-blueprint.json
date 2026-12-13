@@ -1,0 +1,112 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user workspace profile synchronized across devices.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in workspace header.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "preferredNotation": {
+          "type": "string",
+          "description": "Default notation mode.",
+          "enum": ["tab_and_standard", "tab_only"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "preferredNotation", "createdAt", "updatedAt"]
+    },
+    "TabProject": {
+      "title": "TabProject",
+      "description": "Multi-track Guitar Pro style tablature composition and DSP tone settings.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique project document identifier.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the project owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Composition title.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "artist": {
+          "type": "string",
+          "description": "Composer or artist name.",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "bpm": {
+          "type": "number",
+          "description": "Tempo in beats per minute (30 to 300)."
+        },
+        "keySignature": {
+          "type": "string",
+          "description": "Musical key signature label.",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "timeSignature": {
+          "type": "object",
+          "description": "Numerator and denominator map."
+        },
+        "tracks": {
+          "type": "array",
+          "description": "Bounded list (1 to 12) of instrument tracks with measures, beats, notes, and AI DSP tone parameters."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last modified timestamp."
+        }
+      },
+      "required": ["id", "ownerId", "title", "artist", "bpm", "keySignature", "timeSignature", "tracks", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated user profile settings."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/TabProject" },
+      "description": "Owner-isolated Guitar Pro tablature projects synced across devices and offline cache."
+    }
+  }
+}

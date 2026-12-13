@@ -1,0 +1,14 @@
+{
+  "appId": "com.luthierpro.studio",
+  "appName": "RiffStudio",
+  "webDir": "dist",
+  "backgroundColor": "#0B0E14",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#0B0E14",
+    "adjustMarginsForEdgeToEdge": "auto"
+  }
+}
